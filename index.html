@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ozon Копилка — Ozon Bank Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Brand — Primary */
+  --blue: #005BFF;
+  --magenta: #F1117E;
+  /* Brand — Dark */
+  --dark: #001A34;
+  --dark-2: #0A2748;
+  --dark-3: #12345E;
+  --morning: #00A2FF;
+  /* Brand — Status */
+  --green: #00BE6C;
+  --orange: #FFA800;
+  /* Neutrals */
+  --white: #FFFFFF;
+  --light: #F4F6FA;
+  --light-2: #EDF1F7;
+  --line: #E4E9F0;
+  --gray: #8898AA;
+  --gray-ink: #5A6B80;
+
+  /* Type */
+  --ff-display: 'Unbounded', sans-serif;
+  --ff-text: 'Inter', sans-serif;
+  --ff-mono: 'JetBrains Mono', monospace;
+
+  /* Radius scale */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 26, 52, 0.04), 0 1px 1px rgba(0, 26, 52, 0.03);
+  --shadow-md: 0 4px 12px rgba(0, 26, 52, 0.06), 0 2px 4px rgba(0, 26, 52, 0.04);
+  --shadow-lg: 0 20px 48px rgba(0, 26, 52, 0.08), 0 8px 16px rgba(0, 26, 52, 0.05);
+  --shadow-brand: 0 20px 60px rgba(0, 91, 255, 0.18);
+
+  /* Grid */
+  --container: 1360px;
+  --gutter: 64px;
+  --gutter-m: 32px;
+  --gutter-s: 20px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+::selection { background: var(--blue); color: #fff; }
+
+body {
+  font-family: var(--ff-text);
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11", "tnum";
+}
+
+/* Container system */
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 900px) {
+  .container { padding: 0 var(--gutter-m); }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 var(--gutter-s); }
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(0,27,52,0.96);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo svg { height: 22px; }
+
+.nav-logo span {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.nav-badge {
+  background: var(--magenta);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.export-pdf-btn,
+.presentation-mode-btn,
+.export-pptx-btn {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.export-pdf-btn:hover,
+.presentation-mode-btn:hover,
+.export-pptx-btn:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.presentation-mode-btn.active {
+  background: rgba(0,91,255,0.3);
+  border-color: rgba(0,162,255,0.65);
+}
+
+.export-pptx-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+body.presentation-mode {
+  background: #0b1f38;
+  overflow: hidden;
+}
+
+body.presentation-mode nav {
+  display: none !important;
+}
+
+body.presentation-mode section.presentation-slide {
+  display: none !important;
+}
+
+body.presentation-mode section.presentation-slide.presentation-active {
+  display: block !important;
+  min-height: calc(100vh - 64px) !important;
+  height: calc(100vh - 64px) !important;
+  margin-top: 64px;
+  overflow-y: auto;
+  border-bottom: none;
+}
+
+.presentation-nav {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.presentation-step {
+  color: rgba(255,255,255,0.7);
+  font-size: 11px;
+  min-width: 52px;
+  text-align: center;
+}
+
+body.presentation-mode .presentation-nav {
+  display: inline-flex;
+}
+
+.presentation-prev-btn,
+.presentation-next-btn {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.presentation-prev-btn:hover,
+.presentation-next-btn:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.presentation-float {
+  display: none;
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 250;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,27,52,0.86);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.presentation-pdf-btn,
+.presentation-pptx-btn {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.presentation-pdf-btn:hover,
+.presentation-pptx-btn:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.presentation-exit-btn {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(241,17,126,0.18);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.presentation-exit-btn:hover {
+  background: rgba(241,17,126,0.3);
+  border-color: rgba(255,255,255,0.4);
+}
+
+body.presentation-mode .presentation-float {
+  display: inline-flex;
+}
+
+body.pptx-export-mode .reveal,
+body.pptx-export-mode .reveal.visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body.pptx-export-mode * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html {
+    font-size: 14px !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  nav,
+  footer,
+  .hero-scroll,
+  .export-pdf-btn,
+  .presentation-mode-btn,
+  .export-pptx-btn,
+  .presentation-nav,
+  .presentation-float,
+  .scroll-to-top,
+  .export-float,
+  .ue-presets-row,
+  .ue-preset-btn,
+  .calc-toggle-row,
+  input[type="range"],
+  input[type="checkbox"],
+  input[type="range"] + div {
+    display: none !important;
+  }
+
+  section {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 12mm 14mm !important;
+    break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  section:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-slide-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .hero {
+    justify-content: flex-start !important;
+    padding: 12mm 14mm !important;
+  }
+
+  .hero h1 { font-size: 42px !important; }
+  .hero-sub { font-size: 15px !important; margin-bottom: 24px !important; }
+  .hero-stats { gap: 24px !important; }
+  .hero-stat-value { font-size: 28px !important; }
+  .hero-stat-label { font-size: 11px !important; }
+
+  .hero-pattern {
+    opacity: 0.08 !important;
+  }
+
+  .section-label { font-size: 10px !important; margin-bottom: 12px !important; }
+  h2 { font-size: 28px !important; margin-bottom: 20px !important; }
+
+  .problem-grid { gap: 1px !important; margin-top: 20px !important; }
+  .problem-card { padding: 20px !important; }
+  .problem-num { font-size: 40px !important; }
+  .problem-card h3 { font-size: 14px !important; }
+  .problem-card p { font-size: 12px !important; line-height: 1.5 !important; }
+
+  .product-hero-card { padding: 32px !important; margin-bottom: 20px !important; }
+  .product-tagline { font-size: 22px !important; margin-bottom: 20px !important; }
+  .rate-badge { padding: 10px 16px !important; }
+  .rate-value { font-size: 24px !important; }
+  .three-hooks { gap: 1px !important; }
+  .hook-card { padding: 20px !important; }
+  .hook-icon { width: 36px !important; height: 36px !important; font-size: 18px !important; margin-bottom: 12px !important; }
+  .hook-card h3 { font-size: 13px !important; }
+  .hook-card p { font-size: 11px !important; }
+  .hook-type { font-size: 10px !important; margin-top: 10px !important; }
+
+  .jobs-grid { gap: 16px !important; }
+  .job-item { padding: 16px 20px !important; }
+  .job-quote { font-size: 13px !important; }
+  .antijobs-card { padding: 20px !important; }
+  .antijob-item { padding: 10px 0 !important; }
+  .antijob-text { font-size: 12px !important; }
+
+  .hyp-grid { gap: 12px !important; }
+  .hyp-card { padding: 24px !important; }
+  .hyp-number { font-size: 60px !important; }
+  .hyp-card h3 { font-size: 13px !important; }
+  .hyp-text { font-size: 11px !important; margin-bottom: 12px !important; }
+  .hyp-verify { padding-top: 12px !important; }
+  .hyp-verify-text { font-size: 11px !important; }
+
+  .vp-grid { gap: 16px !important; }
+  .vp-card { padding: 24px !important; }
+  .vp-card h3 { font-size: 18px !important; margin-bottom: 16px !important; }
+  .vp-item span { font-size: 12px !important; }
+
+  .metrics-big-grid { gap: 16px !important; }
+  .metrics-group { padding: 24px !important; }
+  .metrics-group h3 { font-size: 13px !important; margin-bottom: 16px !important; }
+  .metric-row { padding: 10px 0 !important; }
+  .metric-name { font-size: 12px !important; }
+  .metric-value { font-size: 13px !important; }
+
+  .mvp-grid { gap: 24px !important; }
+  .mvp-step { padding: 16px 0 !important; }
+  .mvp-step h3 { font-size: 13px !important; }
+  .mvp-step p { font-size: 11px !important; }
+  .not-mvp { padding: 20px !important; margin-top: 16px !important; }
+  .not-mvp h3 { font-size: 12px !important; margin-bottom: 12px !important; }
+  .not-mvp li { font-size: 11px !important; padding: 4px 0 !important; }
+  .roadmap-card { padding: 24px !important; }
+  .roadmap-card h3 { font-size: 13px !important; }
+  .roadmap-duration { font-size: 11px !important; margin-bottom: 12px !important; }
+  .roadmap-item span { font-size: 11px !important; }
+  .roadmap-metric { padding: 14px 18px !important; }
+  .metric-val { font-size: 22px !important; }
+
+  .metrics-group .metric-row:nth-child(even) {
+    margin: 0 -12px;
+    padding: 10px 12px;
+  }
+
+  [style*="grid-template-columns:repeat(3,1fr)"] {
+    gap: 12px !important;
+    margin-bottom: 24px !important;
+  }
+  [style*="grid-template-columns:repeat(3,1fr)"] > div {
+    font-size: 11px !important;
+  }
+  [style*="grid-template-columns:repeat(3,1fr)"] p {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+/* RESPONSIVE */
+nav { gap: 16px; }
+.nav-logo { flex-shrink: 0; }
+
+/* global anti-overflow for card grids */
+.problem-card, .hook-card, .hyp-card, .vp-card, .roadmap-card,
+.jtbd-card, .metrics-group, .mvp-step, .antijobs-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+.problem-card h3, .hook-card h3, .hyp-card h3, .vp-card h3,
+.roadmap-card h3, .mvp-step h3 {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+@media (max-width: 1400px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 12px; }
+  .export-pdf-btn, .export-pptx-btn, .presentation-mode-btn { padding: 6px 10px; font-size: 10px; letter-spacing: 0.03em; }
+}
+@media (max-width: 1180px) {
+  .export-pdf-btn, .export-pptx-btn { display: none; }
+  .nav-badge { display: none; }
+}
+
+@media (max-width: 960px) {
+  nav {
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 18px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links li { flex-shrink: 0; }
+  .nav-actions { margin-left: auto; }
+  .export-pdf-btn, .export-pptx-btn, .presentation-mode-btn { padding: 6px 10px; font-size: 10px; }
+  .nav-badge { display: none; }
+}
+
+@media (max-width: 720px) {
+  .problem-grid { grid-template-columns: 1fr !important; }
+  .three-hooks { grid-template-columns: 1fr !important; }
+  .hyp-grid { grid-template-columns: 1fr !important; }
+  .vp-grid { grid-template-columns: 1fr !important; }
+  .roadmap-phases { grid-template-columns: 1fr !important; }
+  section { padding-left: 20px !important; padding-right: 20px !important; }
+  h2 { font-size: 30px !important; line-height: 1.15 !important; }
+  .hero h1 { font-size: 56px !important; }
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 64px 80px;
+}
+
+.hero-pattern {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 70%;
+  height: 120%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,91,255,0.2);
+  border: 1px solid rgba(0,91,255,0.4);
+  color: var(--morning);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--morning);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+.hero h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.hero h1 .accent { color: var(--blue); }
+.hero h1 .accent2 { color: var(--magenta); }
+
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.5;
+  margin-bottom: 56px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.hero-stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  right: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.5s ease both;
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  animation: slideLine 2s infinite;
+}
+@keyframes slideLine {
+  to { left: 100%; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 64px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--blue);
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: rgba(0,91,255,0.4);
+  margin-right: 4px;
+}
+
+h2 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+h2.section-title-sm { font-size: clamp(22px, 3vw, 36px); }
+h2.section-title-lg { font-size: clamp(32px, 5vw, 56px); }
+
+/* PROBLEM */
+.problem-section {
+  background: var(--light);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 48px;
+}
+
+.problem-card {
+  background: var(--white);
+  padding: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,27,52,0.08);
+}
+
+.problem-card:first-child { border-radius: 16px 0 0 0; }
+.problem-card:nth-child(2) { border-radius: 0 16px 0 0; }
+.problem-card:nth-child(3) { border-radius: 0 0 0 16px; }
+.problem-card:last-child { border-radius: 0 0 16px 0; }
+
+.problem-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--light);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.problem-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--dark);
+}
+
+.problem-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* COMPARE TABLE */
+.compare-wrap {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,27,52,0.06);
+}
+.compare-head { margin-bottom: 24px; }
+.compare-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  margin-bottom: 10px;
+}
+.compare-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.compare-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 720px;
+}
+.compare-table {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  border: 1px solid rgba(0,27,52,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+.compare-row {
+  display: contents;
+}
+.compare-cell {
+  padding: 16px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--dark);
+  border-top: 1px solid rgba(0,27,52,0.06);
+  border-left: 1px solid rgba(0,27,52,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.compare-cell:first-child { border-left: none; }
+.compare-row.compare-header .compare-cell {
+  border-top: none;
+  background: #001A34;
+  color: #fff;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  padding: 14px;
+}
+.compare-row.compare-header .compare-cell span {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.compare-feature {
+  background: #F7F9FC;
+  font-weight: 600;
+  font-size: 12px !important;
+  color: var(--dark);
+}
+.compare-us {
+  background: rgba(0,91,255,0.05);
+  font-weight: 600;
+}
+.compare-row.compare-header .compare-cell.compare-us {
+  background: var(--blue);
+  color: #fff;
+}
+.compare-row.compare-header .compare-cell.compare-us span { color: rgba(255,255,255,0.75); }
+.compare-cell.compare-yes { color: var(--blue); font-weight: 600; }
+.compare-cell.compare-yes span {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--gray);
+  margin-top: 2px;
+}
+.compare-cell.compare-no { color: rgba(0,27,52,0.25); font-weight: 500; }
+.compare-foot {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: rgba(0,91,255,0.06);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.compare-foot-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--magenta);
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .compare-wrap { padding: 24px; }
+  .compare-table { font-size: 11px; }
+  .compare-cell { padding: 10px 8px; font-size: 11px; }
+  .compare-feature { font-size: 10px !important; }
+  .compare-row.compare-header .compare-cell { font-size: 10px; padding: 10px 8px; }
+  .compare-title { font-size: 20px; }
+}
+
+/* PRODUCT */
+.product-section {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.product-section h2 { color: var(--white); }
+
+.product-hero-card {
+  background: linear-gradient(135deg, #005BFF 0%, #0038A8 100%);
+  border-radius: 24px;
+  padding: 64px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.product-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(241,17,126,0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.product-tagline {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(24px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+}
+
+.product-tagline em {
+  font-style: normal;
+  color: rgba(255,255,255,0.5);
+}
+
+.product-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.rate-badge {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rate-value {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.rate-label {
+  font-size: 11px;
+  color: var(--gray);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.vs-text {
+  color: rgba(255,255,255,0.4);
+  font-size: 13px;
+}
+
+.three-hooks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.hook-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 32px;
+  transition: background 0.3s, border-color 0.3s;
+  cursor: default;
+}
+
+.hook-card:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.hook-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.hook-card:nth-child(1) .hook-icon { background: rgba(0,91,255,0.2); }
+.hook-card:nth-child(2) .hook-icon { background: rgba(241,17,126,0.2); }
+.hook-card:nth-child(3) .hook-icon { background: rgba(255,168,0,0.2); }
+
+.hook-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.hook-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.5);
+}
+
+.hook-type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+.hook-card:nth-child(1) .hook-type { color: var(--morning); }
+.hook-card:nth-child(2) .hook-type { color: var(--magenta); }
+.hook-card:nth-child(3) .hook-type { color: var(--orange); }
+
+/* JTBD */
+.jtbd-section {
+  background: var(--white);
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.jobs-list { display: flex; flex-direction: column; gap: 12px; }
+
+.job-item {
+  border: 1.5px solid var(--light);
+  border-radius: 16px;
+  padding: 28px 32px;
+  transition: border-color 0.3s, transform 0.3s;
+  cursor: default;
+}
+
+.job-item:hover {
+  border-color: var(--blue);
+  transform: translateX(4px);
+}
+
+.job-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--gray);
+}
+
+.job-main { color: var(--blue); }
+.job-emotional .job-type { color: var(--magenta); }
+.job-emotional { border-color: rgba(241,17,126,0.15); }
+
+.job-quote {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark);
+  font-style: italic;
+}
+
+.job-quote strong { font-style: normal; color: var(--blue); }
+
+.antijobs-card {
+  background: #fff5f9;
+  border: 1.5px solid rgba(241,17,126,0.2);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.antijobs-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.antijob-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(241,17,126,0.1);
+}
+.antijob-item:last-child { border-bottom: none; }
+
+.antijob-x {
+  width: 22px; height: 22px;
+  background: var(--magenta);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.antijob-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+/* HYPOTHESES */
+.hyp-section {
+  background: var(--light);
+}
+
+.hyp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.hyp-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hyp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(0,27,52,0.1);
+}
+
+.hyp-number {
+  position: absolute;
+  top: -16px;
+  right: 24px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--light);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hyp-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.hyp-1 .hyp-tag { background: rgba(0,91,255,0.1); color: var(--blue); }
+.hyp-2 .hyp-tag { background: rgba(241,17,126,0.1); color: var(--magenta); }
+.hyp-3 .hyp-tag { background: rgba(0,190,108,0.1); color: var(--green); }
+.hyp-4 .hyp-tag { background: rgba(255,168,0,0.1); color: var(--orange); }
+
+.hyp-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.hyp-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gray);
+  margin-bottom: 20px;
+}
+
+.hyp-verify {
+  border-top: 1px solid var(--light);
+  padding-top: 16px;
+}
+
+.hyp-verify-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+
+.hyp-verify-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dark);
+}
+
+/* DATA REQUEST */
+.data-req {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,27,52,0.06);
+}
+.data-req-head { margin-bottom: 28px; }
+.data-req-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  margin-bottom: 10px;
+}
+.data-req-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.data-req-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gray);
+  max-width: 720px;
+}
+.data-req-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.data-req-card {
+  background: #F7F9FC;
+  border-radius: 14px;
+  padding: 24px;
+  border-left: 3px solid var(--blue);
+  min-width: 0;
+}
+.data-req-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.data-req-title-small {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 14px;
+}
+.data-req-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+.data-req-list li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dark);
+  padding: 6px 0 6px 18px;
+  position: relative;
+  overflow-wrap: break-word;
+}
+.data-req-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 14px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.data-req-list li b { color: var(--dark); font-weight: 600; }
+.data-req-owner {
+  font-size: 11px;
+  color: var(--gray);
+  border-top: 1px solid rgba(0,27,52,0.06);
+  padding-top: 12px;
+  letter-spacing: 0.02em;
+}
+.data-req-owner b { color: var(--dark); font-weight: 600; }
+.data-req-foot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: #001A34;
+  border-radius: 14px;
+  color: #fff;
+}
+.data-req-foot-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.data-req-foot-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.4;
+}
+@media (max-width: 900px) {
+  .data-req { padding: 24px; }
+  .data-req-grid { grid-template-columns: 1fr; }
+  .data-req-foot { grid-template-columns: 1fr; gap: 12px; }
+  .data-req-title { font-size: 20px; }
+}
+
+/* MVP */
+.mvp-section {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.mvp-section h2 { color: var(--white); }
+
+.mvp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.mvp-steps { display: flex; flex-direction: column; gap: 0; }
+
+.mvp-step {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+
+.mvp-step-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  width: 32px;
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+
+.mvp-step h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.mvp-step p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.45);
+}
+
+.not-mvp {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 28px;
+}
+
+.not-mvp h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+
+.not-mvp ul { list-style: none; }
+.not-mvp li {
+  font-size: 13px;
+  color: rgba(255,255,255,0.25);
+  padding: 6px 0;
+  padding-left: 16px;
+  position: relative;
+}
+.not-mvp li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: rgba(255,255,255,0.15);
+}
+
+/* ROADMAP */
+.roadmap-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 36px;
+  height: 100%;
+}
+
+.phase-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.phase-1 .phase-badge { background: rgba(0,91,255,0.2); color: var(--morning); }
+.phase-2 .phase-badge { background: rgba(0,190,108,0.2); color: var(--green); }
+.phase-3 .phase-badge { background: rgba(241,17,126,0.2); color: var(--magenta); }
+
+.roadmap-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.roadmap-duration {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 20px;
+}
+
+.roadmap-items { display: flex; flex-direction: column; gap: 10px; }
+
+.roadmap-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.rdot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.phase-1 .rdot { background: var(--morning); }
+.phase-2 .rdot { background: var(--green); }
+.phase-3 .rdot { background: var(--magenta); }
+
+.roadmap-item span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.5);
+}
+
+.roadmap-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.roadmap-metric {
+  background: rgba(0,91,255,0.15);
+  border: 1px solid rgba(0,91,255,0.25);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-val {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.metric-lab {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* VALUE PROP */
+.value-section { background: var(--white); }
+
+.vp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.vp-card {
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.15);
+}
+
+.vp-buyer { background: var(--blue); }
+.vp-seller { background: var(--dark); }
+.vp-bank { background: var(--magenta); }
+
+.vp-who {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+
+.vp-card h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.vp-items { display: flex; flex-direction: column; gap: 12px; }
+
+.vp-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.vp-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.vp-item span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.7);
+}
+
+/* METRICS SECTION */
+.metrics-section { background: var(--light); }
+
+.metrics-big-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.metrics-group {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 36px;
+}
+
+.metrics-group h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--dark);
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--light);
+}
+.metric-row:last-child { border-bottom: none; }
+
+.metric-name {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.metric-value {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.metric-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+.tag-north { background: rgba(0,91,255,0.1); color: var(--blue); }
+.tag-guard { background: rgba(241,17,126,0.1); color: var(--magenta); }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  padding: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.6;
+}
+
+.footer-text strong {
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+.footer-badge {
+  background: var(--blue);
+  color: var(--white);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: rgba(255,255,255,0.85);
+}
+
+/* ANIMATE ON SCROLL */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* SECTION DIVIDERS */
+section {
+  position: relative;
+}
+
+section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 64px;
+  right: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0,91,255,0.08) 20%, rgba(0,91,255,0.12) 50%, rgba(0,91,255,0.08) 80%, transparent 100%);
+  pointer-events: none;
+}
+
+section:last-of-type::after,
+.hero::after { display: none; }
+
+.mvp-section::after,
+.product-section::after,
+footer::before { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent); }
+
+/* ZEBRA METRICS */
+.metrics-group .metric-row:nth-child(even) {
+  background: rgba(244,246,250,0.8);
+  margin: 0 -20px;
+  padding: 14px 20px;
+  border-radius: 8px;
+}
+
+/* NAV ACTIVE */
+.nav-links a.active {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--morning);
+  margin-top: 4px;
+  border-radius: 1px;
+}
+
+/* FLOATING PANEL HIDE/SHOW */
+.presentation-float {
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.presentation-float:hover {
+  opacity: 1;
+}
+
+/* SCROLL-TO-TOP */
+.scroll-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 20px rgba(0,91,255,0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+  background: var(--morning);
+  box-shadow: 0 6px 24px rgba(0,162,255,0.4);
+}
+
+.ue-preset-btn {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #e6ebf2;
+  background: #fff;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ue-preset-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.ue-preset-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* FLOATING EXPORT MENU - always visible */
+.export-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 95;
+}
+
+.export-float-trigger {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,91,255,0.35);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.export-float-trigger:hover {
+  background: var(--morning);
+  box-shadow: 0 6px 24px rgba(0,162,255,0.4);
+}
+
+.export-float-menu {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 8px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,27,52,0.15);
+  overflow: hidden;
+  min-width: 200px;
+}
+
+.export-float.open .export-float-menu {
+  display: block;
+}
+
+.export-float-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.export-float-menu button:hover {
+  background: var(--light);
+}
+
+body.presentation-mode .export-float { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:#005BFF;letter-spacing:-0.02em;">ozon</span>
+    <span style="font-family:'Unbounded',sans-serif;font-size:10px;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:0.04em;margin-left:2px;margin-right:6px;">банк</span>
+    <span style="width:1px;height:16px;background:rgba(255,255,255,0.15);display:inline-block;vertical-align:middle;margin-right:10px;"></span>
+    <span>Копилка</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problem" data-nav="problem">Контекст</a></li>
+    <li><a href="#product" data-nav="product">Продукт</a></li>
+    <li><a href="#jtbd" data-nav="jtbd">JTBD</a></li>
+    <li><a href="#hypotheses" data-nav="hypotheses">Гипотезы</a></li>
+    <li><a href="#mvp" data-nav="mvp">MVP</a></li>
+    <li><a href="#metrics" data-nav="metrics">Метрики</a></li>
+    <li><a href="#unit-economics" data-nav="unit-economics">Финмодель</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="presentation-mode-btn" class="presentation-mode-btn" type="button" onclick="togglePresentationMode()">Режим презентации</button>
+    <div class="presentation-nav">
+      <button class="presentation-prev-btn" type="button" onclick="goPresentationSlide(-1)">Назад</button>
+      <span id="presentation-step" class="presentation-step">1 / 1</span>
+      <button class="presentation-next-btn" type="button" onclick="goPresentationSlide(1)">Далее</button>
+    </div>
+    <button class="export-pdf-btn" type="button" onclick="exportToPdfPresentation()" title="Сохранение: выберите «Сохранить как PDF», ориентация «Альбомная», включите «Фоновые рисунки»">PDF презентация</button>
+    <button id="export-pptx-btn" class="export-pptx-btn" type="button" onclick="exportToPptx()">Экспорт PPTX</button>
+    <span class="nav-badge">Case 2025</span>
+  </div>
+</nav>
+
+<div class="presentation-float">
+  <button class="presentation-prev-btn" type="button" onclick="goPresentationSlide(-1)">Назад</button>
+  <span id="presentation-step-float" class="presentation-step">1 / 1</span>
+  <button class="presentation-next-btn" type="button" onclick="goPresentationSlide(1)">Далее</button>
+  <button class="presentation-pdf-btn" type="button" onclick="exportToPdfPresentation()" title="Сохранить как PDF">PDF</button>
+  <button class="presentation-pptx-btn" type="button" onclick="exportToPptx()" title="Экспорт в PowerPoint">PPTX</button>
+  <button class="presentation-exit-btn" type="button" onclick="togglePresentationMode()">Выход</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern">
+    <svg viewBox="0 0 4040 2861" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="4040" height="2861" fill="#005BFF"/>
+      <path fill="#F1117E" d="M2282.9,1657.6c8.1,1.6,15.8,4.2,21.3,9.8c13.2,11.9,16.3,31.6,8.4,47.3c-11,24.6-37.7,41.3-64.6,37c-10.7-1.2-21-7.2-27.9-15.8c-4-6.3-7.2-14.8-7.2-22.2c0-3.7,0.4-8.5,2.4-14c1.9-5.5,3.4-9.9,6.4-15.1c4.1-4.8,7.1-9.9,11.9-13.2c4.8-3.3,10.4-8.8,17.1-10.2C2262.3,1656.6,2272.6,1655.2,2282.9,1657.6z"/>
+      <path fill="#F1117E" d="M2378.3-887.6c240.1,74.1,468.2,189.8,673.9,334.8c291.9,206.8,541.4,475.7,714.7,789.9c96.8,177.9,168.7,370.7,203.6,570.5c27.2,157.6,30.7,319.4,4.7,477.2c-30.4,188.4-105.7,371.2-223.2,522.2c-98.8,129-225.8,235.9-368.8,313.9c-160.1,88.1-338.6,140.2-519.1,162c-145.7,17.7-294.5,15.8-440.2-2.3c-378.8-47.8-740.3-199.6-1050.5-421.4c-273.9-194.5-509.9-445.1-679.1-735.6c-107.5-182.8-186.7-383-227-592.1c-22.4-117.7-32.7-238.5-25.9-358.5c7.5-158,44.6-315.7,111.4-459.4C614.1-417.3,699.5-536.1,805-634.4C909-731.9,1029.5-809,1160-865.3c236.3-101.4,498.5-134.5,753.9-115.7C2070.7-966.4,2227.7-934.6,2378.3-887.6z"/>
+      <path fill="#F1117E" d="M2424-518.5c226.4,70.6,439.1,181,627.9,325.1c126.1,96.6,241.3,206.7,339.4,330.7c138.2,172.4,245.1,371.1,302.4,584.8c40.9,153.7,55.5,315.6,35.8,473.1c-24.1,191.8-100.2,376.8-221,526.6c-102.1,127.8-236.1,229.9-383.1,301.5c-167.8,81.8-351.8,124.6-537.3,136c-171.5,10.1-344.5-7.6-512.5-46.9c-378-89.5-728.3-291.8-996.9-573.4c-130.4-137.6-240.4-295.3-320.6-467.5C676.8,895.2,628.5,701.9,628.6,508c-0.8-141.1,26.2-283.7,78.8-415.1c48.5-119.2,119.4-228.1,208.2-321c93.7-99.9,207.5-179.2,329.3-238.6c239.8-115,511.2-153.6,775.1-130.6C2158.4-586.6,2293.3-558.6,2424-518.5z"/>
+      <path fill="#F1117E" d="M2433.4,375.3c188.5,58.8,363.5,171,488.3,325.2c64.5,81.5,116.4,174.8,146,275.2c24.3,83.7,34.4,172.5,26.9,258.8c-9.6,110.3-45.4,217.8-103.6,311.4c-93.5,153.1-242.1,268.6-407.5,336.4c-149.8,62-313.4,88.4-474.6,79.7c-213.7-10.7-425.8-80-599.2-207.7c-146.3-106-264.4-254.2-320.6-428c-25.8-79.3-37.5-163.6-34.4-247.8c5-125.5,45.4-249.9,113.7-354.9c106.6-165.8,276.9-283.8,461.5-346.2C1956.2,301,2206.2,303.2,2433.4,375.3z"/>
+    </svg>
+  </div>
+
+  <div class="hero-pill">Ozon Bank · Продуктовый кейс</div>
+
+  <h1>
+    Ozon<br>
+    <span class="accent">Копилка</span>
+  </h1>
+
+  <p class="hero-sub">
+    Новый накопительный продукт, который использует уникальное преимущество Ozon — базу продавцов и их лояльных покупателей
+  </p>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-value">18%</div>
+      <div class="hero-stat-label">Ставка по счёту</div>
+    </div>
+    <div>
+      <div class="hero-stat-value">1 клик</div>
+      <div class="hero-stat-label">Открытие счёта</div>
+    </div>
+    <div>
+      <div class="hero-stat-value">3× ниже</div>
+      <div class="hero-stat-label">CAC vs рынок</div>
+    </div>
+    <div>
+      <div class="hero-stat-value">Win³</div>
+      <div class="hero-stat-label">Покупатель · Продавец · Банк</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Скроллить
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section" id="problem" data-section="problem">
+  <div class="section-label"><span class="section-num">01</span> Контекст</div>
+  <h2>Почему существующих<br>продуктов недостаточно</h2>
+
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-num">01</div>
+      <h3>Нет явного УТП</h3>
+      <p>Накопительные продукты Ozon Банка конкурируют на уровне ставки с Т-Банком, Сбером и ВТБ. Ставка — не дифференциатор, она копируется за неделю.</p>
+    </div>
+    <div class="problem-card reveal reveal-delay-1">
+      <div class="problem-num">02</div>
+      <h3>Уникальный актив не используется</h3>
+      <p>У Ozon есть треугольник данных: продавец → покупатель → история покупок. Ни один банк в России не имеет такого актива. Он пока не задействован.</p>
+    </div>
+    <div class="problem-card reveal reveal-delay-2">
+      <div class="problem-num">03</div>
+      <h3>Высокий CAC</h3>
+      <p>Привлечение банковских клиентов через стандартные каналы дорого. Нужен канал с нулевой стоимостью рекламы, где доверие уже есть — продавцы.</p>
+    </div>
+    <div class="problem-card reveal reveal-delay-3">
+      <div class="problem-num">04</div>
+      <h3>Абстрактные накопления не работают</h3>
+      <p>Люди не копят в никуда. Они копят на конкретную вещь. Продукт без цели — продукт без мотивации пополнять и держать деньги.</p>
+    </div>
+  </div>
+
+  <!-- Competitor comparison -->
+  <div class="compare-wrap reveal" style="margin-top:56px;">
+    <div class="compare-head">
+      <div class="compare-eyebrow">Почему ставка не спасёт</div>
+      <h3 class="compare-title">Ozon Копилка vs рынок накоплений</h3>
+      <p class="compare-sub">УТП банков-конкурентов — это ставка. Мы добавляем то, что они скопировать не могут: доступ к товару и субсидию продавца.</p>
+    </div>
+
+    <div class="compare-table">
+      <div class="compare-row compare-header">
+        <div class="compare-cell compare-feature">Что даёт продукт</div>
+        <div class="compare-cell">Т-Банк<br><span>«Вклад»</span></div>
+        <div class="compare-cell">Сбер<br><span>«Копилка»</span></div>
+        <div class="compare-cell">ВТБ<br><span>«Накопительный»</span></div>
+        <div class="compare-cell compare-us">Ozon<br><span>Копилка</span></div>
+      </div>
+
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Базовая ставка</div>
+        <div class="compare-cell">до 16%</div>
+        <div class="compare-cell">до 15%</div>
+        <div class="compare-cell">до 15%</div>
+        <div class="compare-cell compare-us">14% база</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Надбавка от продавца</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-us compare-yes">+1…+6%</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Цель — конкретный товар</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-us compare-yes">✓ прогресс к товару</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Покупка в 1 клик</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-us compare-yes">✓ сразу из копилки</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Кешбэк баллами</div>
+        <div class="compare-cell">частично</div>
+        <div class="compare-cell">бонусы «Спасибо»</div>
+        <div class="compare-cell compare-no">—</div>
+        <div class="compare-cell compare-us compare-yes">✓ Ozon-баллы за пополнения</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">CAC привлечения</div>
+        <div class="compare-cell">высокий</div>
+        <div class="compare-cell">высокий</div>
+        <div class="compare-cell">высокий</div>
+        <div class="compare-cell compare-us compare-yes">~3× ниже<br><span>селлер = канал</span></div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell compare-feature">Устойчивость УТП</div>
+        <div class="compare-cell">копируется за неделю</div>
+        <div class="compare-cell">копируется за неделю</div>
+        <div class="compare-cell">копируется за неделю</div>
+        <div class="compare-cell compare-us compare-yes">moat: база селлеров<br><span>скопировать нельзя</span></div>
+      </div>
+    </div>
+
+    <div class="compare-foot">
+      <span class="compare-foot-dot"></span>
+      Ставка — это <b>таблетка</b>. База продавцов — <b>актив, который есть только у Ozon</b>.
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product-section" id="product" data-section="product">
+  <div class="section-label" style="color: rgba(255,255,255,0.4);"><span class="section-num" style="color: rgba(255,255,255,0.35);">02</span> Решение</div>
+  <h2>Целевая копилка под<br>конкретный товар</h2>
+
+  <div class="product-hero-card reveal">
+    <div class="product-tagline">
+      Покупатель видит товар, <em>хочет, но не может купить прямо сейчас.</em><br>
+      Открывает копилку прямо с карточки — и копит под 18%.
+    </div>
+    <div class="product-cta-row">
+      <div class="rate-badge">
+        <span class="rate-value">14–20%</span>
+        <span class="rate-label">годовых для покупателя</span>
+      </div>
+      <span class="vs-text">14% база + до +6% от продавца</span>
+      <div class="rate-badge" style="margin-left: auto;">
+        <span class="rate-value" style="color: var(--magenta);">+1–6%</span>
+        <span class="rate-label">продавец назначает сам</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-hooks reveal">
+    <div class="hook-card">
+      <div class="hook-icon">💰</div>
+      <h3>Повышенная ставка</h3>
+      <p>Продавец сам выбирает субсидию от +1% до +6% из своего маркетингового бюджета. Чем больше субсидия — тем выше его позиция в блоке «Копилка».</p>
+      <div class="hook-type">Рациональный крючок</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">🎯</div>
+      <h3>Цель = конкретный товар</h3>
+      <p>Прогресс-бар с фото товара. Человек видит каждый день: «Накопил 34 000 из 90 000 на ноутбук». Это мотивирует пополнять регулярно.</p>
+      <div class="hook-type">Эмоциональный крючок</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">⭐</div>
+      <h3>Кешбэк баллами Ozon</h3>
+      <p>За каждое пополнение — Ozon-баллы. Поведенческий крючок, который создаёт привычку регулярно вносить деньги.</p>
+      <div class="hook-type">Поведенческий крючок</div>
+    </div>
+  </div>
+</section>
+
+<!-- JTBD -->
+<section class="jtbd-section" id="jtbd" data-section="jtbd">
+  <div class="section-label"><span class="section-num">03</span> Продуктовый подход</div>
+  <h2>Jobs To Be Done</h2>
+
+  <div class="jobs-grid">
+    <div class="jobs-list">
+      <div class="job-item job-main reveal">
+        <div class="job-type">🔑 Основной джоб</div>
+        <p class="job-quote">«Когда я хочу купить дорогую вещь, но сейчас нет всей суммы — <strong>помоги мне накопить так, чтобы я не потратил деньги на что-то другое</strong>»</p>
+      </div>
+      <div class="job-item reveal reveal-delay-1">
+        <div class="job-type">📈 Функциональный джоб 2</div>
+        <p class="job-quote">«Когда я коплю — <strong>покажи мне, что я двигаюсь к цели</strong>, чтобы я не бросил через две недели»</p>
+      </div>
+      <div class="job-item reveal reveal-delay-2">
+        <div class="job-type">⚡ Функциональный джоб 3</div>
+        <p class="job-quote">«Когда я накопил — <strong>дай мне купить немедленно</strong>, пока я не передумал и не потратил на другое»</p>
+      </div>
+      <div class="job-item job-emotional reveal reveal-delay-3">
+        <div class="job-type" style="color: var(--magenta);">❤️ Эмоциональный джоб</div>
+        <p class="job-quote">«Хочу чувствовать себя финансово дисциплинированным — накопить честно, <strong>своими деньгами, без кредита</strong>»</p>
+      </div>
+    </div>
+
+    <div class="antijobs-card reveal reveal-delay-1">
+      <h3>🚫 Анти-джобы</h3>
+      <div class="antijob-item">
+        <div class="antijob-x">✕</div>
+        <p class="antijob-text"><strong>Не навязывать.</strong> Показываем блок «Накопи» только при повторном визите к товару — не с первого просмотра.</p>
+      </div>
+      <div class="antijob-item">
+        <div class="antijob-x">✕</div>
+        <p class="antijob-text"><strong>Не блокировать снятие.</strong> Деньги можно снять в любой момент без штрафов — иначе это депозит, не копилка.</p>
+      </div>
+      <div class="antijob-item">
+        <div class="antijob-x">✕</div>
+        <p class="antijob-text"><strong>Не конкурировать с рассрочкой.</strong> Если человек кликнул «рассрочка» — не перебивать предложением копилки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HYPOTHESES -->
+<section class="hyp-section" id="hypotheses" data-section="hypotheses">
+  <div class="section-label"><span class="section-num">04</span> Валидация</div>
+  <h2>Продуктовые гипотезы</h2>
+
+  <div class="hyp-grid">
+    <div class="hyp-card hyp-1 reveal">
+      <div class="hyp-number">1</div>
+      <span class="hyp-tag">Момент предложения</span>
+      <h3>Триггер при повторном просмотре товара</h3>
+      <p class="hyp-text">Предложение счёта в момент, когда покупатель смотрит дорогой товар 2+ раза, конвертирует в 3× раза лучше, чем стандартный баннер.</p>
+      <div class="hyp-verify">
+        <div class="hyp-verify-label">Как проверить</div>
+        <p class="hyp-verify-text">A/B тест: показываем блок «Накопи» аудитории с 2+ просмотрами vs случайной аудитории. Метрика: конверсия в открытие счёта.</p>
+      </div>
+    </div>
+
+    <div class="hyp-card hyp-2 reveal reveal-delay-1">
+      <div class="hyp-number">2</div>
+      <span class="hyp-tag">Удержание средств</span>
+      <h3>Прогресс-бар к товару снижает досрочные снятия в 2×</h3>
+      <p class="hyp-text">Покупатели с визуальной целью (фото товара + прогресс) делают досрочное снятие в 2 раза реже, чем без цели.</p>
+      <div class="hyp-verify">
+        <div class="hyp-verify-label">Как проверить</div>
+        <p class="hyp-verify-text">Две группы: одной показываем прогресс к товару, другой — стандартный экран. Метрика: % досрочных снятий через 60 дней.</p>
+      </div>
+    </div>
+
+    <div class="hyp-card hyp-3 reveal reveal-delay-2">
+      <div class="hyp-number">3</div>
+      <span class="hyp-tag">Готовность продавцов</span>
+      <h3>30%+ топ-продавцов готовы субсидировать ставку</h3>
+      <p class="hyp-text">Не менее 30% продавцов из топ по GMV в категориях электроника и бытовая техника готовы платить 2–3% из маркетбюджета.</p>
+      <div class="hyp-verify">
+        <div class="hyp-verify-label">Как проверить</div>
+        <p class="hyp-verify-text">Интервью с 30 продавцами + пилотный оффер топ-50. Данные: текущий маркетинговый бюджет, стоимость повторной продажи.</p>
+      </div>
+    </div>
+
+    <div class="hyp-card hyp-4 reveal reveal-delay-3">
+      <div class="hyp-number">4</div>
+      <span class="hyp-tag">LTV покупателя</span>
+      <h3>LTV покупателя копилки на 40%+ выше за 12 месяцев</h3>
+      <p class="hyp-text">Покупатель, открывший копилку под товар конкретного продавца, тратит у него на 40%+ больше в следующие 12 месяцев.</p>
+      <div class="hyp-verify">
+        <div class="hyp-verify-label">Как проверить</div>
+        <p class="hyp-verify-text">Когортный анализ через 6 месяцев после пилота. История покупок до и после открытия копилки vs контрольная группа.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA REQUEST -->
+  <div class="data-req reveal" style="margin-top:56px;">
+    <div class="data-req-head">
+      <div class="data-req-eyebrow">Запрос данных</div>
+      <h3 class="data-req-title">Что нужно, чтобы валидировать гипотезы</h3>
+      <p class="data-req-sub">Бриф требует не только гипотезы, но и указание данных для их проверки. Ниже — что мы просим у команд Ozon.</p>
+    </div>
+
+    <div class="data-req-grid">
+      <div class="data-req-card">
+        <div class="data-req-num">H1</div>
+        <div class="data-req-title-small">Триггер по просмотрам</div>
+        <ul class="data-req-list">
+          <li><b>Event-stream карточки товара</b> (views, sessions, device_id) — 6 мес</li>
+          <li>Ценовой сегмент товара (GMV ≥ 15 000 ₽)</li>
+          <li>Текущая конверсия в «Отложить/В избранное»</li>
+        </ul>
+        <div class="data-req-owner">Владелец: <b>Продуктовая аналитика маркетплейса</b></div>
+      </div>
+
+      <div class="data-req-card">
+        <div class="data-req-num">H2</div>
+        <div class="data-req-title-small">Прогресс к товару vs снятия</div>
+        <ul class="data-req-list">
+          <li><b>История операций по накопительным счетам</b> (текущие продукты Ozon Банка)</li>
+          <li>Досрочные снятия 30/60/90 дней</li>
+          <li>Средняя длительность удержания средств</li>
+        </ul>
+        <div class="data-req-owner">Владелец: <b>Ozon Банк · аналитика депозитов</b></div>
+      </div>
+
+      <div class="data-req-card">
+        <div class="data-req-num">H3</div>
+        <div class="data-req-title-small">Готовность продавцов</div>
+        <ul class="data-req-list">
+          <li><b>Маркетбюджеты селлеров</b> из топ-500 по GMV (категории электроника и БТ)</li>
+          <li>Стоимость повторной продажи (retention-ads, трафик-буст)</li>
+          <li>Доступ к 30 продавцам для глубинных интервью</li>
+        </ul>
+        <div class="data-req-owner">Владелец: <b>Seller Marketing · B2B-команда</b></div>
+      </div>
+
+      <div class="data-req-card">
+        <div class="data-req-num">H4</div>
+        <div class="data-req-title-small">LTV покупателя</div>
+        <ul class="data-req-list">
+          <li><b>История покупок user × seller</b> за 24 мес — когортный срез</li>
+          <li>GMV, frequency, AOV по сегментам покупателей</li>
+          <li>Контрольная группа без копилки (matching по поведению)</li>
+        </ul>
+        <div class="data-req-owner">Владелец: <b>CRM · Data Platform</b></div>
+      </div>
+    </div>
+
+    <div class="data-req-foot">
+      <div class="data-req-foot-block">
+        <div class="data-req-foot-label">Метод валидации</div>
+        <div class="data-req-foot-val">Пилот 90 дней · 50 продавцов · 2 категории</div>
+      </div>
+      <div class="data-req-foot-block">
+        <div class="data-req-foot-label">Целевая выборка</div>
+        <div class="data-req-foot-val">10 000 открытий счёта · 1 000 активных копилок</div>
+      </div>
+      <div class="data-req-foot-block">
+        <div class="data-req-foot-label">Go / No-go критерий</div>
+        <div class="data-req-foot-val">CR в открытие ≥ 4% · churn 60д ≤ 25%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP -->
+<section class="value-section" id="value" data-section="value">
+  <div class="section-label"><span class="section-num">06</span> Ценностное предложение</div>
+  <h2>Все три стороны выигрывают</h2>
+
+  <div class="vp-grid">
+    <div class="vp-card vp-buyer reveal">
+      <div class="vp-who">Покупатель</div>
+      <h3>Копит честно, с умом</h3>
+      <div class="vp-items">
+        <div class="vp-item"><div class="vp-dot"></div><span>Ставка 18% вместо среднерыночных 14%</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Видит прогресс к конкретному товару каждый день</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Покупка в 1 клик, когда накопил — без трения</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Кешбэк баллами за пополнения</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Без кредита и переплаты</span></div>
+      </div>
+    </div>
+
+    <div class="vp-card vp-seller reveal reveal-delay-1">
+      <div class="vp-who">Продавец</div>
+      <h3>Лояльный покупатель гарантирован</h3>
+      <div class="vp-items">
+        <div class="vp-item"><div class="vp-dot"></div><span>Гарантированная будущая продажа — покупатель «заперт»</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Дешевле рекламы, но эффективнее: платишь за реальную продажу</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Данные о намерениях покупателя до покупки</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Повышенный retention аудитории</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Уведомление о готовности покупателя</span></div>
+      </div>
+    </div>
+
+    <div class="vp-card vp-bank reveal reveal-delay-2">
+      <div class="vp-who">Ozon Банк</div>
+      <h3>Новые клиенты с низким CAC</h3>
+      <div class="vp-items">
+        <div class="vp-item"><div class="vp-dot"></div><span>CAC в 3× ниже рыночного — привлекает продавец</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Длинные дешёвые пассивы — срок хранения выше</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Данные о поведении покупателя для кросс-продаж</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Настоящее УТП, которое не скопировать без маркетплейса</span></div>
+        <div class="vp-item"><div class="vp-dot"></div><span>Органическое расширение клиентской базы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics-section" id="metrics" data-section="metrics">
+  <div class="section-label"><span class="section-num">07</span> Аналитика</div>
+  <h2>Дерево метрик</h2>
+
+  <div class="metrics-big-grid">
+    <div class="metrics-group reveal">
+      <h3>⭐ North Star & L1 метрики</h3>
+      <div class="metric-row">
+        <span class="metric-name">AUM целевых счетов <span class="metric-tag tag-north">North Star</span></span>
+        <span class="metric-value">Объём ₽</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Количество открытых счетов / мес</span>
+        <span class="metric-value">Активация</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Частота пополнений в месяц</span>
+        <span class="metric-value">Вовлечённость</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">% досрочных снятий <span class="metric-tag tag-guard">Guardrail</span></span>
+        <span class="metric-value">&lt;15%</span>
+      </div>
+    </div>
+
+    <div class="metrics-group reveal reveal-delay-1">
+      <h3>📊 L2 метрики (операционные)</h3>
+      <div class="metric-row">
+        <span class="metric-name">CTR блока «Накопи» на карточке</span>
+        <span class="metric-value">Триггер</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Конверсия клик → открытый счёт</span>
+        <span class="metric-value">Онбординг</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Avg. сумма пополнения / мес</span>
+        <span class="metric-value">Пополнение</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Конверсия «накопил → купил»</span>
+        <span class="metric-value">Финал</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MVP & ROADMAP -->
+<section class="mvp-section" id="mvp" data-section="mvp">
+  <div class="section-label" style="color: rgba(255,255,255,0.4);"><span class="section-num" style="color: rgba(255,255,255,0.35);">05</span> Реализация</div>
+  <h2>MVP и роадмап</h2>
+
+  <div class="mvp-grid">
+    <div>
+      <div class="mvp-steps reveal">
+        <div class="mvp-step">
+          <div class="mvp-step-num">01</div>
+          <div>
+            <h3>Блок «Накопи» на карточке товара</h3>
+            <p>Показываем при 2+ просмотре товара дороже 10 000 рублей. Суть: «Накопи на этот товар за 3 месяца под 18%».</p>
+          </div>
+        </div>
+        <div class="mvp-step">
+          <div class="mvp-step-num">02</div>
+          <div>
+            <h3>Открытие счёта за 1 клик</h3>
+            <p>Для авторизованного пользователя Ozon. Показываем сумму товара, ежемесячный взнос и дату покупки — всё рассчитано автоматически.</p>
+          </div>
+        </div>
+        <div class="mvp-step">
+          <div class="mvp-step-num">03</div>
+          <div>
+            <h3>Прогресс-бар с фото товара</h3>
+            <p>Виджет в приложении Ozon. Каждое пополнение — Ozon-баллы. Пуш раз в неделю: «Ты на 34% пути к ноутбуку».</p>
+          </div>
+        </div>
+        <div class="mvp-step">
+          <div class="mvp-step-num">04</div>
+          <div>
+            <h3>Покупка в 1 клик при достижении цели</h3>
+            <p>Пуш: «Ты накопил! Твой товар ждёт». Деньги списываются прямо со счёта. Продавец получает уведомление заранее.</p>
+          </div>
+        </div>
+        <div class="mvp-step">
+          <div class="mvp-step-num">05</div>
+          <div>
+            <h3>Ручное подключение 50 продавцов-пилотов</h3>
+            <p>Топ-50 по GMV в категориях электроника и бытовая техника. Фиксированная субсидия 2%. Минимум автоматизации.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="not-mvp reveal print-slide-break">
+        <h3>Не входит в MVP</h3>
+        <ul>
+          <li>Автоматическое подключение продавцов через кабинет</li>
+          <li>Кредитная связка («накопил половину — возьми рассрочку»)</li>
+          <li>White-label копилка под брендом продавца</li>
+          <li>Мультицелевая копилка (несколько товаров одновременно)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="metrics-row reveal">
+        <div class="roadmap-metric">
+          <span class="metric-val">3 мес</span>
+          <span class="metric-lab">Срок MVP</span>
+        </div>
+        <div class="roadmap-metric">
+          <span class="metric-val">10K</span>
+          <span class="metric-lab">Целевых счетов</span>
+        </div>
+        <div class="roadmap-metric">
+          <span class="metric-val">&lt;15%</span>
+          <span class="metric-lab">Досрочных снятий</span>
+        </div>
+      </div>
+
+      <div class="print-slide-break" style="display:flex;flex-direction:column;gap:16px;margin-top:16px">
+        <div class="roadmap-card phase-1 reveal reveal-delay-1">
+          <span class="phase-badge">Фаза 1 · Мес 1–3</span>
+          <h3>MVP</h3>
+          <div class="roadmap-duration">Проверяем ключевые гипотезы</div>
+          <div class="roadmap-items">
+            <div class="roadmap-item"><div class="rdot"></div><span>Пилот с 50 топ-продавцами</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Блок «Накопи» на карточке</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Базовый прогресс-бар</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Цель: 10 000 открытых счетов</span></div>
+          </div>
+        </div>
+
+        <div class="roadmap-card phase-2 reveal reveal-delay-2">
+          <span class="phase-badge">Фаза 2 · Мес 4–6</span>
+          <h3>Масштаб</h3>
+          <div class="roadmap-duration">Запускаем самостоятельное подключение</div>
+          <div class="roadmap-items">
+            <div class="roadmap-item"><div class="rdot"></div><span>Кабинет продавца для подключения</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Умный триггер по поведению</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Кешбэк баллами за пополнения</span></div>
+          </div>
+        </div>
+
+        <div class="roadmap-card phase-3 reveal reveal-delay-3">
+          <span class="phase-badge">Фаза 3 · Мес 7–12</span>
+          <h3>Экосистема</h3>
+          <div class="roadmap-duration">Кросс-продажи и расширение</div>
+          <div class="roadmap-items">
+            <div class="roadmap-item"><div class="rdot"></div><span>«Накопил половину — рассрочка на вторую»</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Аналитика для продавца о покупателях</span></div>
+            <div class="roadmap-item"><div class="rdot"></div><span>Мультицелевая копилка</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MECHANICS -->
+<section style="background:#fff; padding:100px 64px;" id="mechanics" data-section="mechanics">
+  <div class="section-label"><span class="section-num">08</span> Финансовая механика</div>
+  <h2>Три правила, которые защищают<br>интересы продавца</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px;">
+
+    <!-- Rule 1 -->
+    <div class="reveal" style="border-radius:20px;overflow:hidden;border:1.5px solid var(--light);">
+      <div style="background:var(--blue);padding:28px 28px 20px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">Правило 1 · Субсидия</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25;">Продавец сам<br>назначает ставку</div>
+      </div>
+      <div style="padding:24px 28px;background:#fff;">
+        <p style="font-size:13px;line-height:1.7;color:var(--gray);margin-bottom:16px;">Продавец полностью свободен в выборе размера субсидии — никаких ограничений сверху или снизу. Рынок сам нащупает оптимум через конкуренцию за покупателей.</p>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="background:rgba(0,91,255,0.08);color:var(--blue);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;">Любой %</span>
+          <span style="color:var(--gray);font-size:12px;">→</span>
+          <span style="background:rgba(0,91,255,0.15);color:var(--blue);font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;">Рынок решает</span>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--light);border-radius:10px;font-size:12px;color:var(--gray);line-height:1.5;">
+          💡 Чем выше субсидия — тем выше позиция товара в блоке «Копилка». Естественная конкуренция продавцов за покупателя
+        </div>
+      </div>
+    </div>
+
+    <!-- Rule 2 -->
+    <div class="reveal reveal-delay-1" style="border-radius:20px;overflow:hidden;border:1.5px solid var(--light);">
+      <div style="background:var(--magenta);padding:28px 28px 20px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;">Правило 2 · Снятие</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25;">Снял деньги —<br>потерял субсидию</div>
+      </div>
+      <div style="padding:24px 28px;background:#fff;">
+        <p style="font-size:13px;line-height:1.7;color:var(--gray);margin-bottom:16px;">При частичном или полном снятии средств продавец пропорционально возвращает субсидированную часть процентов. Снял 50% — потерял 50% надбавки за период.</p>
+        <div style="background:#fff5f9;border:1px solid rgba(241,17,126,0.15);border-radius:10px;padding:14px;">
+          <div style="font-size:12px;font-weight:700;color:var(--magenta);margin-bottom:6px;">Формула возврата</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:13px;color:var(--dark);">Возврат = Субсидия × (Снято ÷ Баланс)</div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--light);border-radius:10px;font-size:12px;color:var(--gray);line-height:1.5;">
+          🔒 Базовая ставка банка всегда сохраняется — пользователь ничего не теряет из своего
+        </div>
+      </div>
+    </div>
+
+    <!-- Rule 3 -->
+    <div class="reveal reveal-delay-2" style="border-radius:20px;overflow:hidden;border:1.5px solid var(--light);">
+      <div style="background:var(--dark);padding:28px 28px 20px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px;">Правило 3 · Возврат товара</div>
+        <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;color:#fff;line-height:1.25;">Вернул товар —<br>получаешь только базу</div>
+      </div>
+      <div style="padding:24px 28px;background:#fff;">
+        <p style="font-size:13px;line-height:1.7;color:var(--gray);margin-bottom:16px;">Если покупатель вернул товар, субсидия продавца аннулируется. Но банк начисляет небольшой бонус сверх базовой ставки — как благодарность за то, что деньги лежали.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,190,108,0.08);border-radius:8px;">
+            <span style="font-size:12px;color:var(--gray);">Базовая ставка банка</span>
+            <span style="font-size:13px;font-weight:700;color:var(--green);">✓ Остаётся</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,162,255,0.08);border-radius:8px;">
+            <span style="font-size:12px;color:var(--gray);">Бонус от банка</span>
+            <span style="font-size:13px;font-weight:700;color:var(--morning);">✓ Небольшой +%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(241,17,126,0.06);border-radius:8px;">
+            <span style="font-size:12px;color:var(--gray);">Субсидия продавца</span>
+            <span style="font-size:13px;font-weight:700;color:var(--magenta);">✗ Аннулируется</span>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px;background:var(--light);border-radius:10px;font-size:12px;color:var(--gray);line-height:1.5;">
+          💡 Покупатель не в убытке даже при возврате. Продавец защищён от злоупотреблений
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CALCULATOR -->
+  <div class="reveal print-slide-break" style="background:var(--dark);border-radius:24px;padding:56px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-80px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(0,91,255,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(241,17,126,0.1) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:relative;z-index:1;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:12px;">Интерактивный калькулятор</div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:40px;line-height:1.2;">Посчитай выгоду<br>для каждой стороны</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <div>
+          <div style="display:flex;flex-direction:column;gap:28px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <label style="font-size:13px;color:rgba(255,255,255,0.6);">Сумма товара</label>
+                <span id="calc-sum-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:#fff;">60 000 ₽</span>
+              </div>
+              <input type="range" id="calc-sum" min="5000" max="200000" step="5000" value="60000" style="width:100%;accent-color:var(--blue);" oninput="calcUpdate()">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px;"><span>5 000 ₽</span><span>200 000 ₽</span></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <label style="font-size:13px;color:rgba(255,255,255,0.6);">Срок накопления</label>
+                <span id="calc-months-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:#fff;">6 мес</span>
+              </div>
+              <input type="range" id="calc-months" min="1" max="24" step="1" value="6" style="width:100%;accent-color:var(--blue);" oninput="calcUpdate()">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px;"><span>1 мес</span><span>24 мес</span></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <label style="font-size:13px;color:rgba(255,255,255,0.6);">Субсидия продавца</label>
+                <span id="calc-sub-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--magenta);">+3%</span>
+              </div>
+              <input type="range" id="calc-sub" min="0" max="20" step="0.5" value="3" style="width:100%;accent-color:#F1117E;" oninput="calcUpdate()">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px;"><span>0%</span><span>Любой %</span></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <label style="font-size:13px;color:rgba(255,255,255,0.6);">Снял досрочно</label>
+                <span id="calc-withdraw-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--orange);">0%</span>
+              </div>
+              <input type="range" id="calc-withdraw" min="0" max="100" step="10" value="0" style="width:100%;accent-color:#FFA800;" oninput="calcUpdate()">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px;"><span>0%</span><span>100%</span></div>
+            </div>
+            <div class="calc-toggle-row" style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);border-radius:12px;padding:16px 20px;">
+              <div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:2px;">Сценарий: возврат товара</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.3);">База + бонус банка, субсидия аннулируется</div>
+              </div>
+              <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex-shrink:0;">
+                <input type="checkbox" id="calc-return" style="opacity:0;width:0;height:0;" onchange="calcUpdate()">
+                <span id="toggle-track" style="position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:12px;transition:background 0.2s;"></span>
+                <span id="toggle-thumb" style="position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform 0.2s;"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:rgba(0,91,255,0.15);border:1px solid rgba(0,91,255,0.3);border-radius:16px;padding:24px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:4px;">Покупатель заработает</div>
+            <div id="res-buyer-val" style="font-family:'Unbounded',sans-serif;font-size:32px;font-weight:900;color:#fff;line-height:1;">— ₽</div>
+            <div id="res-buyer-sub" style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:4px;">процентов за период</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:rgba(255,255,255,0.4);">Базовая ставка (14%)</span>
+              <span id="res-base-val" style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:rgba(255,255,255,0.6);">— ₽</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-size:12px;color:rgba(241,17,126,0.7);">Субсидия продавца</span>
+              <span id="res-subsidy-val" style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:var(--magenta);">— ₽</span>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:rgba(255,255,255,0.4);">Продавец потратит на субсидию</span>
+              <span id="res-seller-cost" style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:rgba(255,255,255,0.6);">— ₽</span>
+            </div>
+            <div id="withdraw-warn" style="display:none;margin-top:10px;padding:8px 12px;background:rgba(255,168,0,0.1);border-radius:8px;font-size:11px;color:var(--orange);">
+              ⚠️ Досрочное снятие: продавец возвращает субсидию пропорционально
+            </div>
+            <div id="return-warn" style="display:none;margin-top:10px;padding:8px 12px;background:rgba(0,190,108,0.08);border-radius:8px;font-size:11px;color:var(--green);">
+              ✓ При возврате товара покупатель сохраняет базовую ставку 14%
+            </div>
+          </div>
+          <div style="background:rgba(0,91,255,0.08);border-radius:12px;padding:16px 20px;">
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Итоговая ставка покупателя</div>
+            <div id="res-rate" style="font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;color:var(--morning);">— %</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section style="background:var(--light);" id="unit-economics" data-section="unit-economics">
+  <div class="section-label"><span class="section-num">09</span> Финмодель</div>
+  <h2>Юнит-экономика продукта</h2>
+
+  <div class="reveal" style="background:#fff;border-radius:24px;padding:40px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="ue-presets-row" style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <button type="button" class="ue-preset-btn active" data-preset="base" onclick="applyUePreset('base')">Base</button>
+          <button type="button" class="ue-preset-btn" data-preset="optimistic" onclick="applyUePreset('optimistic')">Optimistic</button>
+          <button type="button" class="ue-preset-btn" data-preset="stress" onclick="applyUePreset('stress')">Stress</button>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">Средний баланс на счёте</label>
+            <span id="ue-balance-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">60 000 ₽</span>
+          </div>
+          <input type="range" id="ue-balance" min="10000" max="300000" step="5000" value="60000" style="width:100%;accent-color:var(--blue);" oninput="unitEconomicsUpdate()">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">Средний срок удержания</label>
+            <span id="ue-months-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">9 мес</span>
+          </div>
+          <input type="range" id="ue-months" min="1" max="24" step="1" value="9" style="width:100%;accent-color:var(--blue);" oninput="unitEconomicsUpdate()">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">Доходность размещения (банк)</label>
+            <span id="ue-asset-rate-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">21%</span>
+          </div>
+          <input type="range" id="ue-asset-rate" min="10" max="30" step="0.5" value="21" style="width:100%;accent-color:var(--green);" oninput="unitEconomicsUpdate()">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">Базовая ставка клиенту</label>
+            <span id="ue-base-rate-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">14%</span>
+          </div>
+          <input type="range" id="ue-base-rate" min="8" max="22" step="0.5" value="14" style="width:100%;accent-color:var(--morning);" oninput="unitEconomicsUpdate()">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">CAC на счёт</label>
+            <span id="ue-cac-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">350 ₽</span>
+          </div>
+          <input type="range" id="ue-cac" min="0" max="3000" step="50" value="350" style="width:100%;accent-color:var(--magenta);" oninput="unitEconomicsUpdate()">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:13px;color:var(--gray);">Опер. расходы в месяц на счёт</label>
+            <span id="ue-opex-val" style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--dark);">35 ₽</span>
+          </div>
+          <input type="range" id="ue-opex" min="0" max="500" step="5" value="35" style="width:100%;accent-color:var(--orange);" oninput="unitEconomicsUpdate()">
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:rgba(0,91,255,0.08);border:1px solid rgba(0,91,255,0.2);border-radius:14px;padding:20px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);margin-bottom:6px;">Процентный доход банка</div>
+          <div id="ue-income" style="font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:var(--dark);">— ₽</div>
+        </div>
+
+        <div style="background:#f7f9fc;border:1px solid #e6ebf2;border-radius:14px;padding:18px;">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e9eef5;">
+            <span style="font-size:12px;color:var(--gray);">Начисленные проценты клиенту</span>
+            <span id="ue-interest-cost" style="font-family:'Unbounded',sans-serif;font-size:14px;color:var(--dark);">— ₽</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e9eef5;">
+            <span style="font-size:12px;color:var(--gray);">Операционные расходы</span>
+            <span id="ue-opex-cost" style="font-family:'Unbounded',sans-serif;font-size:14px;color:var(--dark);">— ₽</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;">
+            <span style="font-size:12px;color:var(--gray);">CAC</span>
+            <span id="ue-cac-cost" style="font-family:'Unbounded',sans-serif;font-size:14px;color:var(--dark);">— ₽</span>
+          </div>
+        </div>
+
+        <div style="background:var(--dark);border-radius:14px;padding:22px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;">Чистая прибыль банка на 1 счёт</div>
+          <div id="ue-contrib" style="font-family:'Unbounded',sans-serif;font-size:30px;font-weight:900;color:#fff;line-height:1.1;">— ₽</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.32);margin-top:8px;line-height:1.45;">Формула: Доход от размещения − Проценты клиенту − OPEX − CAC</div>
+          <div id="ue-contrib-note" style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:8px;">—</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#fff;border:1px solid #e6ebf2;border-radius:12px;padding:14px;">
+            <div style="font-size:11px;color:var(--gray);margin-bottom:6px;">LTV / CAC</div>
+            <div id="ue-ltv-cac" style="font-family:'Unbounded',sans-serif;font-size:20px;color:var(--blue);">—</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e6ebf2;border-radius:12px;padding:14px;">
+            <div style="font-size:11px;color:var(--gray);margin-bottom:6px;">Окупаемость CAC</div>
+            <div id="ue-payback" style="font-family:'Unbounded',sans-serif;font-size:20px;color:var(--green);">—</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--gray);line-height:1.5;padding:10px 2px 0;">
+          Модель считает экономику для банка: доход от размещения средств минус базовые проценты клиенту, операционные расходы и CAC.
+          Субсидия продавца в этой модели считается нейтральной для банка (транзитом к клиенту).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+<script>
+let presentationIndex = 0;
+let presentationSections = [];
+
+function exportToPdfPresentation() {
+  const originalTitle = document.title;
+  document.title = 'Ozon_Kopilka_Case_2025';
+  document.body.classList.add('pdf-print-mode');
+  window.scrollTo(0, 0);
+
+  const onAfterPrint = () => {
+    document.body.classList.remove('pdf-print-mode');
+    document.title = originalTitle;
+    window.removeEventListener('afterprint', onAfterPrint);
+  };
+  window.addEventListener('afterprint', onAfterPrint);
+
+  window.print();
+}
+
+function updatePresentationStep() {
+  const step = document.getElementById('presentation-step');
+  const floatStep = document.getElementById('presentation-step-float');
+  if (!presentationSections.length) {
+    if (step) step.textContent = '0 / 0';
+    if (floatStep) floatStep.textContent = '0 / 0';
+    return;
+  }
+  const text = (presentationIndex + 1) + ' / ' + presentationSections.length;
+  if (step) step.textContent = text;
+  if (floatStep) floatStep.textContent = text;
+}
+
+function renderPresentationSlide() {
+  presentationSections.forEach((section, idx) => {
+    section.classList.add('presentation-slide');
+    section.classList.toggle('presentation-active', idx === presentationIndex);
+  });
+  updatePresentationStep();
+}
+
+function goPresentationSlide(delta) {
+  if (!document.body.classList.contains('presentation-mode')) return;
+  if (!presentationSections.length) return;
+  presentationIndex = Math.max(0, Math.min(presentationSections.length - 1, presentationIndex + delta));
+  renderPresentationSlide();
+}
+
+function handlePresentationKeys(event) {
+  if (!document.body.classList.contains('presentation-mode')) return;
+  if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+    event.preventDefault();
+    goPresentationSlide(1);
+  }
+  if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+    event.preventDefault();
+    goPresentationSlide(-1);
+  }
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    togglePresentationMode();
+  }
+  if (event.key === 'f' || event.key === 'F') {
+    event.preventDefault();
+    toggleFullscreen();
+  }
+}
+
+function toggleFullscreen() {
+  if (!document.body.classList.contains('presentation-mode')) return;
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+function togglePresentationMode() {
+  const body = document.body;
+  const btn = document.getElementById('presentation-mode-btn');
+  const isActive = body.classList.toggle('presentation-mode');
+
+  if (isActive) {
+    presentationSections = Array.from(document.querySelectorAll('section'));
+    const currentY = window.scrollY + 80;
+    let nearestIndex = 0;
+    let nearestDelta = Infinity;
+    presentationSections.forEach((section, idx) => {
+      const delta = Math.abs(section.offsetTop - currentY);
+      if (delta < nearestDelta) {
+        nearestDelta = delta;
+        nearestIndex = idx;
+      }
+    });
+    presentationIndex = nearestIndex;
+    renderPresentationSlide();
+    btn.classList.add('active');
+    btn.textContent = 'Выйти из презентации';
+    document.addEventListener('keydown', handlePresentationKeys);
+  } else {
+    presentationSections.forEach((section) => {
+      section.classList.remove('presentation-slide', 'presentation-active');
+    });
+    btn.classList.remove('active');
+    btn.textContent = 'Режим презентации';
+    document.removeEventListener('keydown', handlePresentationKeys);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+async function exportToPptx() {
+  const btn = document.getElementById('export-pptx-btn');
+  const originalLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Готовим PPTX...';
+  document.body.classList.add('pptx-export-mode');
+
+  try {
+    if (typeof html2canvas === 'undefined' || typeof PptxGenJS === 'undefined') {
+      throw new Error('Библиотеки экспорта не загрузились. Проверь подключение к интернету и обнови страницу.');
+    }
+
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    pptx.author = 'Ozon Bank Case';
+    pptx.subject = 'Ozon Kopilka';
+    pptx.title = 'Ozon Kopilka Case 2025';
+    pptx.company = 'Ozon Bank';
+
+    const sections = Array.from(document.querySelectorAll('section'));
+    const exportWidth = 1366;
+    const exportHeight = 768;
+    const slideWidth = 13.333;
+    const slideHeight = 7.5;
+    const scaleFactor = Math.min(2, window.devicePixelRatio || 1.5);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+
+    for (let i = 0; i < sections.length; i += 1) {
+      btn.textContent = 'Рендер слайда ' + (i + 1) + ' / ' + sections.length + '...';
+      const section = sections[i];
+      const sandbox = document.createElement('div');
+      sandbox.style.position = 'fixed';
+      sandbox.style.left = '-20000px';
+      sandbox.style.top = '0';
+      sandbox.style.width = exportWidth + 'px';
+      sandbox.style.height = exportHeight + 'px';
+      sandbox.style.overflow = 'hidden';
+      sandbox.style.background = '#ffffff';
+      sandbox.style.zIndex = '-1';
+
+      const clone = section.cloneNode(true);
+      clone.style.width = exportWidth + 'px';
+      clone.style.minHeight = exportHeight + 'px';
+      clone.style.height = exportHeight + 'px';
+      clone.style.margin = '0';
+      clone.style.overflow = 'hidden';
+
+      sandbox.appendChild(clone);
+      document.body.appendChild(sandbox);
+      let canvas;
+      try {
+        canvas = await html2canvas(sandbox, {
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          scale: scaleFactor,
+          width: exportWidth,
+          height: exportHeight,
+          windowWidth: exportWidth,
+          windowHeight: exportHeight,
+          scrollX: 0,
+          scrollY: 0
+        });
+      } finally {
+        document.body.removeChild(sandbox);
+      }
+
+      const slide = pptx.addSlide();
+      const imgData = canvas.toDataURL('image/png');
+      slide.addImage({ data: imgData, x: 0, y: 0, w: slideWidth, h: slideHeight });
+    }
+
+    await pptx.writeFile({ fileName: 'Ozon_Kopilka_Case_2025.pptx' });
+  } catch (error) {
+    const message = error && error.message ? error.message : 'Не удалось экспортировать PPTX.';
+    alert(message);
+  } finally {
+    document.body.classList.remove('pptx-export-mode');
+    btn.disabled = false;
+    btn.textContent = originalLabel;
+  }
+}
+
+function calcUpdate() {
+  const sum = +document.getElementById('calc-sum').value;
+  const months = +document.getElementById('calc-months').value;
+  const sub = +document.getElementById('calc-sub').value;
+  const withdraw = +document.getElementById('calc-withdraw').value;
+  const isReturn = document.getElementById('calc-return').checked;
+
+  document.getElementById('calc-sum-val').textContent = sum.toLocaleString('ru') + ' ₽';
+  document.getElementById('calc-months-val').textContent = months + ' мес';
+  document.getElementById('calc-sub-val').textContent = '+' + sub + '%';
+  document.getElementById('calc-withdraw-val').textContent = withdraw + '%';
+
+  const track = document.getElementById('toggle-track');
+  const thumb = document.getElementById('toggle-thumb');
+  track.style.background = isReturn ? 'var(--green)' : 'rgba(255,255,255,0.15)';
+  thumb.style.transform = isReturn ? 'translateX(20px)' : 'translateX(0)';
+
+  const baseRate = 14;
+  const bankBonusRate = 1;
+  const remainFraction = 1 - (withdraw / 100);
+
+  let buyerInterest, baseInterest, subsidyInterest, sellerCost, displayRate;
+
+  if (isReturn) {
+    baseInterest = sum * (baseRate / 100) * (months / 12);
+    const bankBonus = sum * (bankBonusRate / 100) * (months / 12);
+    subsidyInterest = 0;
+    buyerInterest = baseInterest + bankBonus;
+    sellerCost = 0;
+    displayRate = baseRate + bankBonusRate;
+    document.getElementById('res-buyer-sub').textContent = 'база ' + baseRate + '% + бонус банка ' + bankBonusRate + '% (возврат товара)';
+    document.getElementById('res-subsidy-val').textContent = '0 ₽ (аннулировано)';
+    document.getElementById('res-subsidy-val').style.color = 'rgba(255,255,255,0.3)';
+    document.getElementById('res-seller-cost').textContent = '0 ₽';
+    document.getElementById('withdraw-warn').style.display = 'none';
+    document.getElementById('return-warn').style.display = 'block';
+    document.getElementById('return-warn').innerHTML = '✓ Возврат товара: покупатель получает базу ' + baseRate + '% + бонус банка ' + bankBonusRate + '%';
+  } else {
+    baseInterest = sum * remainFraction * (baseRate / 100) * (months / 12);
+    subsidyInterest = sum * remainFraction * (sub / 100) * (months / 12);
+    buyerInterest = baseInterest + subsidyInterest;
+    sellerCost = subsidyInterest;
+    displayRate = baseRate + sub;
+    document.getElementById('res-buyer-sub').textContent = 'ставка ' + displayRate + '% на ' + months + ' мес' + (withdraw > 0 ? ' (снято ' + withdraw + '%)' : '');
+    document.getElementById('res-subsidy-val').textContent = '+' + Math.round(subsidyInterest).toLocaleString('ru') + ' ₽';
+    document.getElementById('res-subsidy-val').style.color = 'var(--magenta)';
+    document.getElementById('return-warn').style.display = 'none';
+    if (withdraw > 0) {
+      document.getElementById('withdraw-warn').style.display = 'block';
+      document.getElementById('withdraw-warn').innerHTML = '⚠️ Снято ' + withdraw + '% → продавец возвращает ' + withdraw + '% субсидии пропорционально';
+    } else {
+      document.getElementById('withdraw-warn').style.display = 'none';
+    }
+  }
+
+  document.getElementById('res-buyer-val').textContent = Math.round(buyerInterest).toLocaleString('ru') + ' ₽';
+  document.getElementById('res-base-val').textContent = Math.round(baseInterest).toLocaleString('ru') + ' ₽';
+  document.getElementById('res-seller-cost').textContent = Math.round(sellerCost).toLocaleString('ru') + ' ₽';
+  document.getElementById('res-rate').textContent = displayRate + '%';
+}
+
+const UE_PRESETS = {
+  base: { balance: 60000, months: 9, assetRate: 21, baseRate: 14, cac: 350, opex: 35 },
+  optimistic: { balance: 80000, months: 12, assetRate: 23, baseRate: 14, cac: 250, opex: 25 },
+  stress: { balance: 40000, months: 6, assetRate: 18, baseRate: 15, cac: 500, opex: 50 }
+};
+
+function applyUePreset(presetId) {
+  const p = UE_PRESETS[presetId];
+  if (!p) return;
+  document.getElementById('ue-balance').value = p.balance;
+  document.getElementById('ue-months').value = p.months;
+  document.getElementById('ue-asset-rate').value = p.assetRate;
+  document.getElementById('ue-base-rate').value = p.baseRate;
+  document.getElementById('ue-cac').value = p.cac;
+  document.getElementById('ue-opex').value = p.opex;
+  document.querySelectorAll('.ue-preset-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === presetId));
+  unitEconomicsUpdate();
+}
+
+function unitEconomicsUpdate() {
+  const balance = +document.getElementById('ue-balance').value;
+  const months = +document.getElementById('ue-months').value;
+  const assetRate = +document.getElementById('ue-asset-rate').value;
+  const baseRate = +document.getElementById('ue-base-rate').value;
+  const cac = +document.getElementById('ue-cac').value;
+  const opexMonthly = +document.getElementById('ue-opex').value;
+
+  document.getElementById('ue-balance-val').textContent = balance.toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-months-val').textContent = months + ' мес';
+  document.getElementById('ue-asset-rate-val').textContent = assetRate + '%';
+  document.getElementById('ue-base-rate-val').textContent = baseRate + '%';
+  document.getElementById('ue-cac-val').textContent = cac.toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-opex-val').textContent = opexMonthly.toLocaleString('ru') + ' ₽';
+
+  const income = balance * (assetRate / 100) * (months / 12);
+  const interestCost = balance * (baseRate / 100) * (months / 12);
+  const opexCost = opexMonthly * months;
+  const totalCost = interestCost + opexCost + cac;
+  const contribution = income - totalCost;
+
+  const monthlyNetSpread = (balance * ((assetRate - baseRate) / 100)) / 12 - opexMonthly;
+  const paybackMonths = monthlyNetSpread > 0 ? (cac / monthlyNetSpread) : null;
+  const ltvCac = cac > 0 ? (contribution / cac) : null;
+
+  document.getElementById('ue-income').textContent = Math.round(income).toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-interest-cost').textContent = Math.round(interestCost).toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-opex-cost').textContent = Math.round(opexCost).toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-cac-cost').textContent = Math.round(cac).toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-contrib').textContent = (contribution >= 0 ? '+' : '') + Math.round(contribution).toLocaleString('ru') + ' ₽';
+  document.getElementById('ue-contrib').style.color = contribution >= 0 ? 'var(--green)' : '#FFA8A8';
+  document.getElementById('ue-contrib-note').textContent = contribution >= 0
+    ? 'Счёт прибыльный на горизонте выбранного срока'
+    : 'На выбранных параметрах счёт убыточен';
+
+  document.getElementById('ue-ltv-cac').textContent = ltvCac === null ? '—' : ltvCac.toFixed(2) + 'x';
+  document.getElementById('ue-payback').textContent = paybackMonths === null
+    ? 'нет'
+    : (paybackMonths > 99 ? '>99 мес' : paybackMonths.toFixed(1) + ' мес');
+}
+
+calcUpdate();
+unitEconomicsUpdate();
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-text">
+      <strong>Ozon Копилка</strong><br>
+      Продуктовый кейс · Ozon Bank Case Championship 2025
+    </div>
+    <nav class="footer-links">
+      <a href="#problem">Контекст</a>
+      <a href="#product">Продукт</a>
+      <a href="#jtbd">JTBD</a>
+      <a href="#hypotheses">Гипотезы</a>
+      <a href="#mvp">MVP</a>
+      <a href="#metrics">Метрики</a>
+      <a href="#unit-economics">Финмодель</a>
+    </nav>
+  </div>
+  <span class="footer-badge">Ozon Bank</span>
+</footer>
+
+<div class="export-float">
+  <button class="export-float-trigger" type="button" onclick="document.querySelector('.export-float').classList.toggle('open')" aria-label="Экспорт">Экспорт</button>
+  <div class="export-float-menu">
+    <button type="button" onclick="exportToPdfPresentation(); document.querySelector('.export-float').classList.remove('open')">PDF презентация</button>
+    <button type="button" onclick="exportToPptx(); document.querySelector('.export-float').classList.remove('open')">Экспорт PPTX</button>
+    <button type="button" onclick="togglePresentationMode(); document.querySelector('.export-float').classList.remove('open')">Режим презентации</button>
+  </div>
+</div>
+
+<button class="scroll-to-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => revealObserver.observe(el));
+
+// Nav active section
+const sections = document.querySelectorAll('section[data-section]');
+const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.dataset.section;
+    navLinks.forEach((a) => {
+      a.classList.toggle('active', a.dataset.nav === id);
+    });
+  });
+}, { threshold: 0.35, rootMargin: '-80px 0px -50% 0px' });
+
+sections.forEach((s) => navObserver.observe(s));
+
+// Scroll-to-top visibility
+const scrollBtn = document.querySelector('.scroll-to-top');
+if (scrollBtn) {
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 500);
+  });
+}
+</script>
+
+</body>
+</html>
